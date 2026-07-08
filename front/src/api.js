@@ -1,7 +1,9 @@
 import axios from "axios";
 
+const API_BASE_URL = process.env.REACT_APP_API_URL || "http://localhost:8000/api/";
+
 const API = axios.create({
-    baseURL: "http://localhost:8000/api/", // Replace with your backend base URL
+    baseURL: API_BASE_URL,
 });
 
 // Add the Authorization header interceptor
@@ -26,7 +28,7 @@ API.interceptors.response.use(
 
             if (refreshToken) {
                 try {
-                    const response = await axios.post("http://localhost:8000/api/token/refresh/", {
+                    const response = await axios.post(`${API_BASE_URL}token/refresh/`, {
                         refresh: refreshToken,
                     });
 

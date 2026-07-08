@@ -69,3 +69,6 @@ venv
 ### Python bytecode
 __pycache__/
 *.pyc
+
+### Django collected static files
+back/staticfiles/
