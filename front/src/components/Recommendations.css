@@ -1,0 +1,50 @@
+/* Section globale */
+.recommendations {
+    padding: 20px;
+    text-align: center;
+  }
+  
+  
+  .recommendations-title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    color: #333;
+  }
+  
+  
+  /* Grille des cartes */
+  .recommendation-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+  }
+  
+  
+  /* Style pour chaque carte */
+  .recommendation-card {
+    width: 180px;
+    height: 180px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  
+  .recommendation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+  }
+  
+  
+  /* Image */
+  .recommendation-image {
+    width: 100px;
+    height: auto;
+    object-fit: contain;
+  }
+  

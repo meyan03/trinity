@@ -1,0 +1,62 @@
+@startuml
+!define PRIMARY_KEY(x) <b>x</b>
+!define FOREIGN_KEY(x) <u>x</u>
+
+entity User {
+    PRIMARY_KEY(id) : Integer
+    email : EmailField
+    password : CharField
+    first_name : CharField
+    last_name : CharField
+    billing_address : TextField
+    phone_number : CharField
+    date_joined : DateTimeField
+    is_active : BooleanField
+    is_staff : BooleanField
+    is_superuser : BooleanField
+}
+
+entity Product {
+    PRIMARY_KEY(id) : Integer
+    name : CharField
+    brand : CharField
+    category : TextField
+    nutritional_info : TextField
+    picture : URLField
+    available_quantity : IntegerField
+    price : DecimalField
+}
+
+entity Cart {
+    PRIMARY_KEY(id) : Integer
+    FOREIGN_KEY(user_id) : OneToOneField(User)
+}
+
+entity CartItem {
+    PRIMARY_KEY(id) : Integer
+    FOREIGN_KEY(cart_id) : ForeignKey(Cart)
+    FOREIGN_KEY(product_id) : ForeignKey(Product)
+    quantity : PositiveIntegerField
+}
+
+entity Invoice {
+    PRIMARY_KEY(id) : Integer
+    FOREIGN_KEY(user_id) : ForeignKey(User)
+    created_at : DateTimeField
+    total : DecimalField
+}
+
+entity InvoiceProduct {
+    PRIMARY_KEY(id) : Integer
+    FOREIGN_KEY(invoice_id) : ForeignKey(Invoice)
+    FOREIGN_KEY(product_id) : ForeignKey(Product)
+    quantity : IntegerField
+}
+
+User ||--o{ Cart : "possède"
+Cart ||--o{ CartItem : "contient"
+CartItem }o--|| Product : "référence"
+User ||--o{ Invoice : "génère"
+Invoice ||--o{ InvoiceProduct : "contient"
+InvoiceProduct }o--|| Product : "référence"
+@enduml

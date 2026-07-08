@@ -1,0 +1,47 @@
+name: devops
+
+services:
+  api-dev:
+    build:
+      context: ./back
+      dockerfile: Dockerfile.dev
+    networks:
+      - application
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+    env_file:
+      - .env.dev
+
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: ${PGUSER}
+      POSTGRES_PASSWORD: ${PGPASSWORD}
+      POSTGRES_DB: 'django_api'
+    restart: always
+    networks:
+      - application
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  front:
+    build:
+      context: ./front
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api-prod
+      - api-dev
+    networks:
+      - application
+
+volumes:
+  pgdata:
+
+networks:
+  application:
+    driver: bridge

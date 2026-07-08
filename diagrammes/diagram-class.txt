@@ -1,0 +1,71 @@
+@startuml
+class User {
+    - id: Integer
+    - email: EmailField
+    - password: CharField
+    - first_name: CharField
+    - last_name: CharField
+    - billing_address: TextField
+    - phone_number: CharField
+    - date_joined: DateTimeField
+    - is_active: BooleanField
+    - is_staff: BooleanField
+    - is_superuser: BooleanField
+    + get_full_name()
+    + check_password()
+}
+
+class UserManager {
+    + create_user(email, password)
+    + create_superuser(email, password)
+}
+
+class Product {
+    - id: Integer
+    - name: CharField
+    - brand: CharField
+    - category: TextField
+    - nutritional_info: TextField
+    - picture: URLField
+    - available_quantity: IntegerField
+    - price: DecimalField
+}
+
+class Cart {
+    - id: Integer
+    - user: OneToOneField(User)
+    + add_product(product, quantity)
+    + remove_product(product)
+}
+
+class CartItem {
+    - id: Integer
+    - cart: ForeignKey(Cart)
+    - product: ForeignKey(Product)
+    - quantity: PositiveIntegerField
+}
+
+class Invoice {
+    - id: Integer
+    - user: ForeignKey(User)
+    - created_at: DateTimeField
+    - total: DecimalField
+    + generate_pdf()
+}
+
+class InvoiceProduct {
+    - id: Integer
+    - invoice: ForeignKey(Invoice)
+    - product: ForeignKey(Product)
+    - quantity: IntegerField
+}
+
+User "1" -- "1" Cart : owns
+Cart "1" -- "n" CartItem : contains
+CartItem "n" -- "1" Product : refers_to
+User "1" -- "n" Invoice : creates
+Invoice "1" -- "n" InvoiceProduct : contains
+InvoiceProduct "n" -- "1" Product : references
+User --|> UserManager : manages
+
+@enduml

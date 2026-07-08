@@ -1,0 +1,83 @@
+/* Custom styles */
+.stat-card {
+  transition: transform 0.2s ease-in-out;
+}
+
+.stat-card:hover {
+  transform: translateY(-5px);
+}
+
+.icon-container {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background-color: rgba(59, 130, 246, 0.1);
+}
+
+.icon-container svg {
+  color: #3b82f6;
+}
+
+/* Chart Styles */
+.recharts-default-tooltip {
+  background-color: rgba(255, 255, 255, 0.95) !important;
+  border: none !important;
+  border-radius: 4px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .stat-card {
+    margin-bottom: 1rem;
+  }
+}
+/* Invoice Table Styles */
+.table-invoices {
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.table-invoices thead {
+  background-color: rgba(59, 130, 246, 0.05);
+  border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+}
+
+.table-invoices thead th {
+  color: #3b82f6;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 12px 15px;
+  border: none;
+}
+
+.table-invoices tbody tr {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.table-invoices tbody tr:hover {
+  background-color: rgba(59, 130, 246, 0.03);
+}
+
+.table-invoices td {
+  vertical-align: middle;
+  padding: 12px 15px;
+  border-color: rgba(59, 130, 246, 0.1);
+}
+
+.table-invoices .btn-outline-primary {
+  color: #3b82f6;
+  border-color: transparent;
+  background-color: transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+.table-invoices .btn-outline-primary:hover {
+  background-color: rgba(59, 130, 246, 0.1);
+  border-color: transparent;
+}

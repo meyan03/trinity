@@ -1,0 +1,95 @@
+/* Styles de base */
+.footer {
+    background-color: #0a1128; /* Couleur sombre */
+    color: #ffffff;
+    padding: 40px 80px;
+    font-size: 0.9rem;
+  }
+ 
+  .footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+ 
+  .footer-section {
+    flex: 1;
+    min-width: 200px;
+  }
+ 
+  .footer-logo {
+    width: 120px;
+    margin-bottom: 10px;
+  }
+ 
+  .footer-description {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+ 
+  .footer-copyright {
+    font-size: 0.8rem;
+    margin-top: 10px;
+    color: #cccccc;
+  }
+ 
+  /* Titres des sections */
+  .footer-title {
+    font-size: 1rem;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+ 
+  /* Liens */
+  .footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+ 
+  .footer-links li {
+    margin-bottom: 8px;
+  }
+ 
+  .footer-links a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: color 0.3s;
+  }
+ 
+  .footer-links a:hover {
+    color: #f39c12;
+  }
+ 
+  /* Formulaire newsletter */
+  .footer-form {
+    display: flex;
+    align-items: center;
+    margin-top: 10px;
+  }
+ 
+  .footer-input {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    border-radius: 5px 0 0 5px;
+    outline: none;
+  }
+ 
+  .footer-button {
+    background-color: #f39c12;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 0 5px 5px 0;
+    color: #fff;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.3s ease;
+  }
+ 
+  .footer-button:hover {
+    background-color: #d87b0f;
+  }
+ 

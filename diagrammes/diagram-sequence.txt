@@ -1,0 +1,22 @@
+@startuml
+actor Utilisateur
+participant "Application Mobile" as App
+participant "API Backend" as API
+participant "Base de Données" as DB
+
+Utilisateur -> App : Se connecte (Email/Mot de passe)
+App -> API : Vérification des identifiants
+API -> DB : Recherche l'utilisateur
+DB --> API : Renvoie les informations utilisateur
+API --> App : Envoie le JWT
+
+Utilisateur -> App : Ajoute un produit au panier
+App -> API : Ajout du produit (ProduitID, Quantité)
+API -> DB : Vérifie si le produit existe
+DB --> API : Produit trouvé
+API -> DB : Ajoute le produit au panier
+DB --> API : Mise à jour du panier réussie
+API --> App : Confirme l'ajout au panier
+
+Utilisateur -> App : Affiche le panier mis à jour
+@enduml

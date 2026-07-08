@@ -1,0 +1,51 @@
+@startuml
+start
+
+:Ouverture de l'application mobile;
+:Vérifier si l'utilisateur est connecté;
+
+if (Utilisateur connecté ?) then (Oui)
+    :Accès à la page d'accueil;
+else (Non)
+    :Redirection vers l'écran de connexion;
+    :Connexion ou inscription;
+    :Validation des identifiants via JWT;
+    if (Authentification réussie ?) then (Oui)
+        :Accès à la page d'accueil;
+    else (Non)
+        :Affichage d'un message d'erreur;
+        stop
+    endif
+endif
+
+partition "Gestion du Panier" {
+    :Scanner un produit ou le rechercher;
+    :Ajouter un produit au panier;
+    if (Le produit est déjà dans le panier ?) then (Oui)
+        :Mettre à jour la quantité;
+    else (Non)
+        :Ajout du produit avec quantité initiale;
+    endif
+    :Supprimer un produit du panier;
+}
+
+partition "Paiement" {
+    :Validation du panier;
+    :Redirection vers PayPal ou Stripe;
+    if (Paiement validé ?) then (Oui)
+        :Génération de la facture;
+        :Ajout de la commande à l'historique;
+        :Affichage de la confirmation d'achat;
+    else (Non)
+        :Échec du paiement, retour au panier;
+    endif
+}
+
+partition "Historique" {
+    :Accès à l'historique des achats;
+    :Affichage des détails d'une commande;
+}
+
+:Déconnexion;
+stop
+@enduml

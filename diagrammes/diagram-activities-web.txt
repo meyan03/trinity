@@ -1,0 +1,62 @@
+@startuml
+start
+
+:Connexion au Back Office;
+:Vérifier le rôle de l'utilisateur;
+
+if (L'utilisateur est admin ?) then (Oui)
+    :Accès à toutes les données du Back Office;
+    
+    partition "Gestion des Produits" {
+        :Ajouter un produit;
+        if (Le produit existe déjà ?) then (Oui)
+            :Mettre à jour le produit existant;
+        else (Non)
+            :Créer un nouveau produit;
+        endif
+        :Supprimer un produit;
+        :Voir l’ensemble du stock;
+    }
+
+    partition "Gestion des Utilisateurs" {
+        :Créer un nouvel utilisateur;
+        :Mise à jour des informations utilisateur;
+        :Supprimer un utilisateur;
+        :Consulter l’historique des achats de tous les utilisateurs;
+    }
+
+    partition "Gestion des Factures" {
+        :Afficher toutes les factures;
+        :Générer un rapport global des ventes;
+    }
+
+    partition "Gestion des KPI" {
+        :Calcul du panier moyen global;
+        :Identification des produits les plus vendus;
+        :Mise à jour des indicateurs de performance;
+    }
+    
+else (Non)
+    :Accès limité aux données de l'utilisateur;
+    
+    partition "Gestion des Produits (Utilisateur)" {
+        :Voir ses propres produits;
+        :Mettre à jour ses produits;
+        :Voir son stock;
+    }
+
+    partition "Gestion des Factures (Utilisateur)" {
+        :Consulter ses propres factures;
+        :Générer un rapport de ses ventes;
+    }
+
+    partition "Gestion des KPI (Utilisateur)" {
+        :Voir ses indicateurs personnels;
+        :Calcul de son panier moyen;
+        :Voir ses produits les plus vendus;
+    }
+endif
+
+:Déconnexion;
+stop
+@enduml
