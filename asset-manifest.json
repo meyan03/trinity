@@ -1,0 +1,27 @@
+{
+  "files": {
+    "main.css": "/trinity/static/css/main.17df7d34.css",
+    "main.js": "/trinity/static/js/main.11db7166.js",
+    "static/media/main 1.png": "/trinity/static/media/main 1.569d79d2283c943b7f0f.png",
+    "static/media/backLogin.png": "/trinity/static/media/backLogin.c818cb106d5822b54735.png",
+    "static/media/alim.png": "/trinity/static/media/alim.53d82449908410151ff6.png",
+    "static/media/mode.png": "/trinity/static/media/mode.8a1b0fd2518a4a7269ad.png",
+    "static/media/cosmetique.png": "/trinity/static/media/cosmetique.43e9100f6fbcec0870ca.png",
+    "static/media/electro.png": "/trinity/static/media/electro.b7f9603d2421966e0ae6.png",
+    "static/media/heater.png": "/trinity/static/media/heater.f7086b5549388e4f76a9.png",
+    "static/media/tablet.png": "/trinity/static/media/tablet.94866053fd4a309720a5.png",
+    "static/media/kettle.png": "/trinity/static/media/kettle.75d29c1d862e3e7ff4bb.png",
+    "static/media/watch.png": "/trinity/static/media/watch.c8b817d7bd669ce007d7.png",
+    "static/media/guitar.png": "/trinity/static/media/guitar.dc585c1f8781893eeef2.png",
+    "static/media/avatar.png": "/trinity/static/media/avatar.8e411a75ce27baa659a4.png",
+    "static/media/icon1.png": "/trinity/static/media/icon1.36bbd53c394f43fb36bb.png",
+    "static/media/printer.png": "/trinity/static/media/printer.a98bf72db59ea0fe52cf.png",
+    "index.html": "/trinity/index.html",
+    "main.17df7d34.css.map": "/trinity/static/css/main.17df7d34.css.map",
+    "main.11db7166.js.map": "/trinity/static/js/main.11db7166.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.17df7d34.css",
+    "static/js/main.11db7166.js"
+  ]
+}
