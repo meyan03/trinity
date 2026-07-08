@@ -16,8 +16,8 @@ import Profile from './pages/Porfile';
 
 const App = () => {
   return (
-    <Router>
-      
+    <Router basename={process.env.PUBLIC_URL}>
+
       <div className="d-flex flex-column min-vh-100">
         <NavigationBar />
         <div className="App">

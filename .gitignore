@@ -72,3 +72,6 @@ __pycache__/
 
 ### Django collected static files
 back/staticfiles/
+
+### CRA production build
+front/build/
